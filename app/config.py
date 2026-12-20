@@ -1,6 +1,13 @@
 from pathlib import Path
 import os
-from dotenv import load_dotenv
+
+# dotenv is optional in the hosted environment; environment variables and
+# Streamlit secrets are sufficient there. Locally, load .env when available.
+try:
+    from dotenv import load_dotenv
+except ModuleNotFoundError:
+    def load_dotenv(*args, **kwargs):
+        return False
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT_DIR / ".env")
