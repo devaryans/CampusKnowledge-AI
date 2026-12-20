@@ -1,0 +1,1 @@
+"""CampusKnowledge AI application package."""
