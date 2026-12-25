@@ -23,7 +23,9 @@ def extract_pdf_pages(file_bytes: bytes, filename: str) -> list[dict]:
         reader = PdfReader(BytesIO(file_bytes))
         if reader.is_encrypted:
             try:
-                reader.decrypt("")
+                decryption_result = reader.decrypt("")
+                if decryption_result == 0:
+                    raise ValueError("empty-password decryption was rejected")
             except Exception as exc:
                 raise ValueError(
                     f"{filename} is password-protected and could not be opened."

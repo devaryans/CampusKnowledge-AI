@@ -152,7 +152,7 @@ class HybridRetriever:
 
             rank = 0
             for index in ranked_indices:
-                if scores[index] > 0:
+                if scores[index] != 0:
                     rank += 1
                     lexical_ranks[self._bm25_ids[index]] = rank
 
