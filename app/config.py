@@ -24,7 +24,7 @@ except ImportError:
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY") or _streamlit_secret("GEMINI_API_KEY")
 GEMINI_MODEL = (
     os.getenv("GEMINI_MODEL")
-    or _streamlit_secret("GEMINI_MODEL", "gemini-2.5-flash")
+    or _streamlit_secret("GEMINI_MODEL", "gemini-3.5-flash-lite")
 )
 
 CHUNK_SIZE = 900
